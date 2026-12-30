@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.goonerunc/pain-point-finder",
+  "title": "PainQuarry Pain Atlas — Reddit pain points",
+  "description": "Search 191 validated Reddit pain points with evidence and saturation scores and Reddit source links.",
+  "version": "1.0.0",
+  "websiteUrl": "https://painquarry.pages.dev",
+  "repository": {
+    "url": "https://github.com/goonerunc/pain-point-finder",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://painquarry.pages.dev/mcp"
+    }
+  ]
+}
