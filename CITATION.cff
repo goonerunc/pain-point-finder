@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you cite PainQuarry, the Reddit pain-point research tool, use this entry."
+title: "PainQuarry — Reddit pain point research tool and Pain Atlas"
+type: software
+version: 1.0.0
+date-released: 2026-12-26
+abstract: >-
+  PainQuarry turns public Reddit posts and comments into source-linked pain points.
+  The public Pain Atlas contains 191 validated pain points across 28 categories
+  and 68 subreddits (609 linked Reddit threads, December 2026 snapshot), also
+  exposed through a hosted read-only MCP server at https://painquarry.pages.dev/mcp.
+  PainQuarry is an independent product, not affiliated with or endorsed by Reddit, Inc.
+authors:
+  - alias: goonerunc
+    name: "PainQuarry"
+repository-code: "https://github.com/goonerunc/pain-point-finder"
+url: "https://painquarry.pages.dev"
+license: MIT
+keywords:
+  - reddit
+  - pain-points
+  - saas
+  - product-research
+  - market-validation
+  - mcp
