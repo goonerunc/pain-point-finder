@@ -1,0 +1,19 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Local secrets — never commit
+.env
+.env.local
+.env.*.local
+*.pem
+
+# Generated copies (rebuilt by the site's scripts/build-github-repo.mjs)
+# — committed on purpose so the repository is self-contained:
+#   data/*.json, llms.txt, llms-full.txt, assets/og.png
