@@ -51,10 +51,8 @@ try {
   try { ard = await manifest.json(); } catch { /* checked below */ }
   check(manifest.status === 200 && Array.isArray(ard?.entries) && ard.entries[0]?.url === `${BASE}/mcp/server-card`, "GET /.well-known/ard.json → 200 ARD manifest pointing at the MCP server card", String(manifest.status));
 
-  const card = await fetch(`${BASE}/mcp/server-card`);
-  let cardJson = null;
-  try { cardJson = await card.json(); } catch { /* checked below */ }
-  check(card.status === 200 && (card.headers.get("content-type") || "").includes("application/mcp-server-card+json") && cardJson?.name === "painquarry-pain-atlas", "GET /mcp/server-card → 200 server card", `${card.status} ${card.headers.get("content-type") || ""}`);
+  const card = await fetch(`${BASE}/mcp/server-card`, { redirect: "manual" });
+  check(card.status === 302 && (card.headers.get("location") || "").endsWith("/app"), "GET /mcp/server-card without a session → 302 /app (gated)", `${card.status} ${card.headers.get("location") || ""}`);
 
   const llms = await fetch(`${BASE}/llms.txt`);
   check(llms.status === 200 && (await llms.text()).startsWith("# PainQuarry"), "GET /llms.txt → 200", String(llms.status));
