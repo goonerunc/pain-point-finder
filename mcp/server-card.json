@@ -1,0 +1,77 @@
+{
+  "name": "painquarry-pain-atlas",
+  "title": "PainQuarry Pain Atlas — Reddit pain points",
+  "version": "1.0.0",
+  "description": "Hosted, read-only Model Context Protocol server for PainQuarry, the Reddit pain-point research tool. Search 191 validated Reddit pain points with AI evidence and saturation scores and links to the original Reddit threads.",
+  "specStatus": "MCP Server Card (SEP-2127) is an unmerged draft proposal; this card is informational and served at https://painquarry.pages.dev/mcp/server-card",
+  "websiteUrl": "https://painquarry.pages.dev",
+  "serverUrl": "https://painquarry.pages.dev/mcp",
+  "transport": {
+    "type": "streamable-http",
+    "url": "https://painquarry.pages.dev/mcp",
+    "protocolVersions": ["2025-06-18", "2025-03-26", "2024-11-05"],
+    "responseContentType": "application/json"
+  },
+  "auth": {
+    "type": "none",
+    "note": "Public, read-only data. No API key, token or account required. Stateless: no session required."
+  },
+  "readOnly": true,
+  "capabilities": {
+    "tools": { "listChanged": false }
+  },
+  "tools": [
+    {
+      "name": "search_pain_points",
+      "description": "Search PainQuarry's index of validated Reddit pain points by keyword, category or subreddit. Returns preview records ranked by AI evidence score (id, title, category, preview, evidence, saturation, mentions, subreddits, tags, published date, Pain Atlas URL). Never returns the paid full report.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": { "type": "string" },
+          "category": { "type": "string" },
+          "subreddit": { "type": "string" },
+          "min_evidence": { "type": "integer", "minimum": 0, "maximum": 100 },
+          "limit": { "type": "integer", "minimum": 1, "maximum": 25, "default": 10 }
+        }
+      },
+      "annotations": { "readOnlyHint": true, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false }
+    },
+    {
+      "name": "get_pain_point",
+      "description": "Fetch one PainQuarry pain point by id: preview, AI evidence and saturation scores with rubric notes, subreddits, themes, Reddit source links, related pain points and Atlas URL. Never returns the paid full report.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "description": "32-character pain point id" }
+        },
+        "required": ["id"]
+      },
+      "annotations": { "readOnlyHint": true, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false }
+    },
+    {
+      "name": "list_categories",
+      "description": "List every pain-point category in PainQuarry's Pain Atlas with report count, slug and Atlas URL.",
+      "inputSchema": { "type": "object", "properties": {} },
+      "annotations": { "readOnlyHint": true, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false }
+    },
+    {
+      "name": "get_pricing",
+      "description": "Return PainQuarry's current plans, USD prices, search allowances, trial rules and unit of usage.",
+      "inputSchema": { "type": "object", "properties": {} },
+      "annotations": { "readOnlyHint": true, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false }
+    }
+  ],
+  "limits": {
+    "maxResultsPerSearch": 25,
+    "maxRequestBodyBytes": 65536
+  },
+  "publisher": {
+    "name": "PainQuarry",
+    "url": "https://painquarry.pages.dev",
+    "alternateName": "PainQuarry Reddit Research",
+    "disambiguation": "Independent Reddit pain-point research tool — not affiliated with Reddit, Inc."
+  },
+  "repository": "https://github.com/goonerunc/pain-point-finder",
+  "documentation": "https://painquarry.pages.dev/mcp",
+  "discovery": "https://painquarry.pages.dev/.well-known/ard.json"
+}
