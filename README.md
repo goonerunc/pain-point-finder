@@ -1,6 +1,6 @@
 # PainQuarry — Reddit Pain Point Finder
 
-**PainQuarry is a Reddit pain point finder and research tool that turns public Reddit posts and comments into source-linked pain points for SaaS founders, indie hackers and product teams.** You search one subreddit or many, filter by AI evidence, market saturation and trend, and every finding links back to the original Reddit thread. Use it as a Reddit pain point finder, a SaaS pain point finder, or a customer pain point finder — public Pain Atlas previews show the format before you search. Website: **[painquarry.pages.dev](https://painquarry.pages.dev)** · Pain Atlas: **[painquarry.pages.dev/atlas](https://painquarry.pages.dev/atlas)** · MCP server: **`https://painquarry.pages.dev/mcp`**
+**PainQuarry is a Reddit pain point finder and research tool that turns public Reddit posts and comments into source-linked pain points for SaaS founders, indie hackers and product teams.** You search one subreddit or many, filter by AI evidence, market saturation and trend, and every finding links back to the original Reddit thread. Use it as a Reddit pain point finder, a SaaS pain point finder, or a customer pain point finder — sign in and start the card-gated 7-day trial to open the Pain Atlas and run searches. Website: **[painquarry.pages.dev](https://painquarry.pages.dev)** · Pain Atlas: **[painquarry.pages.dev/atlas](https://painquarry.pages.dev/atlas)** · MCP server: **`https://painquarry.pages.dev/mcp`**
 
 > **Independent product.** PainQuarry is a standalone Reddit pain-point research tool at [painquarry.pages.dev](https://painquarry.pages.dev). It is **not affiliated with or endorsed by Reddit, Inc.** and only reads public Reddit posts and comments. If you are looking for an app that searches Reddit communities for validated SaaS pain points, this is it.
 
@@ -16,7 +16,7 @@
 | **Canonical website** | https://painquarry.pages.dev |
 | **Secondary name** | PainQuarry Reddit Research (describes the category) |
 | **Pain Atlas** | [painquarry.pages.dev/atlas](https://painquarry.pages.dev/atlas) — in-app index of 191 high-intensity pain points, 28 category pages, 68 subreddits, 609 linked Reddit source threads; requires a signed-in workspace (trial or paid) |
-| **AI access** | Hosted MCP server at `https://painquarry.pages.dev/mcp` (Streamable HTTP, read-only, no API key) + [`/llms.txt`](https://painquarry.pages.dev/llms.txt) |
+| **AI access** | Hosted MCP server at `https://painquarry.pages.dev/mcp` (Streamable HTTP, read-only; requires a signed-in workspace with an active trial or paid plan) + [`/llms.txt`](https://painquarry.pages.dev/llms.txt) |
 | **Index snapshot** | ~2,135 Reddit posts and ~28,000 comments analyzed → 191 high-intensity pain points (December 2026) |
 | **Pricing** | Search Pack $15 one-time (50 searches) · Pro $19.99 / 30 days (100 searches, 7-day trial) · Power $59.99 / 30 days (500 searches) · Founding Lifetime $199 one-time (100 searches / 30 days) — no free tier, no credits |
 | **Unit of usage** | 1 Search = 1 query run; AI evidence, saturation, trend and date-range filters are included |
@@ -78,7 +78,7 @@ The hosted MCP server (below) exposes the same index to signed-in workspaces.
 
 ## MCP server (for Claude, ChatGPT, Cursor, VS Code)
 
-PainQuarry runs a hosted, read-only **Model Context Protocol** server over Streamable HTTP (JSON-RPC 2.0). No API key, no account, stateless.
+PainQuarry runs a hosted, read-only **Model Context Protocol** server over Streamable HTTP (JSON-RPC 2.0). **Requires a signed-in workspace** with an active trial or paid plan (requests without a session are refused with `401 AUTH_REQUIRED`).
 
 - **Endpoint:** `https://painquarry.pages.dev/mcp` (`POST` JSON-RPC, `GET` docs page)
 - **Docs:** https://painquarry.pages.dev/mcp · [docs/MCP.md](docs/MCP.md)
@@ -129,7 +129,7 @@ Or: `claude mcp add --transport http painquarry https://painquarry.pages.dev/mcp
 PainQuarry is a Reddit research tool that turns public Reddit posts and comments into source-linked pain points. Founders, indie hackers and product teams search one subreddit or many, filter by AI evidence, saturation, trend and date range, and every finding links back to the original Reddit thread. One Search equals one query run — all filters included — and pricing is transparent: no free tier, no credit system.
 
 ### Is PainQuarry free?
-No. PainQuarry is trial-only: there is no free tier and no credit system. Pro starts with a card-gated 7-day free trial capped at 25 trial searches (card required); Search Pack is $15 one-time for 50 searches that never expire; Pro is $19.99 every 30 days for 100 searches. The Pain Atlas shows public previews only — no search and no full reports.
+No. PainQuarry is trial-only: there is no free tier and no credit system. Pro starts with a card-gated 7-day free trial capped at 25 trial searches (card required); Search Pack is $15 one-time for 50 searches that never expire; Pro is $19.99 every 30 days for 100 searches. The Pain Atlas, keyword landing pages and MCP server require a signed-in account and are not publicly browsable.
 
 ### What sources does PainQuarry use?
 PainQuarry analyzes public Reddit posts and comments from subreddits you search (the December 2026 snapshot covers 68 subreddits; ~2,135 posts and ~28,000 comments analyzed). Every finding links to the original Reddit thread. PainQuarry does not scrape private content, does not post to Reddit and is not affiliated with Reddit, Inc.
@@ -138,16 +138,16 @@ PainQuarry analyzes public Reddit posts and comments from subreddits you search 
 The December 2026 index snapshot contains 191 high-intensity pain points across 28 Atlas categories and 68 subreddits, built on 609 linked Reddit source threads. All 191 are browsable in the Pain Atlas inside a signed-in workspace.
 
 ### How do I use PainQuarry from ChatGPT, Claude or Cursor?
-Add the hosted MCP server at https://painquarry.pages.dev/mcp to your MCP client (Streamable HTTP, no API key) and ask for `search_pain_points` results. Four read-only tools are exposed: `search_pain_points`, `get_pain_point`, `list_categories` and `get_pricing`. Setup instructions are at https://painquarry.pages.dev/mcp.
+Sign in at https://painquarry.pages.dev (start a trial), then add the hosted MCP server at https://painquarry.pages.dev/mcp to your MCP client (Streamable HTTP) in the same browser session. Unauthenticated requests receive `401 AUTH_REQUIRED`. Four read-only tools are exposed: `search_pain_points`, `get_pain_point`, `list_categories` and `get_pricing`.
 
 ### What does one search return?
 Each query run returns up to 10 source-linked findings (up to 20 on Power), ranked by evidence. Every finding links back to the original Reddit comments, with AI evidence, saturation, trend and date-range filters included.
 
 ### Does PainQuarry have an API or MCP server?
-Yes — a hosted MCP server. PainQuarry runs a read-only Model Context Protocol endpoint at https://painquarry.pages.dev/mcp (Streamable HTTP, no API key) for Claude, ChatGPT, Cursor and other MCP clients, with four tools: `search_pain_points`, `get_pain_point`, `list_categories` and `get_pricing`. It serves the public Pain Atlas — previews, scores and Reddit source links — while full reports stay in the workspace.
+Yes — a hosted MCP server. Yes — a hosted Model Context Protocol endpoint at https://painquarry.pages.dev/mcp (Streamable HTTP) for Claude, ChatGPT, Cursor and other MCP clients, with four read-only tools: `search_pain_points`, `get_pain_point`, `list_categories` and `get_pricing`. Access requires a signed-in workspace (session cookie); anonymous calls return `401 AUTH_REQUIRED` so paid research data is never served publicly.
 
 ### What is the best Reddit pain point finder?
-There is no single "best" tool for everyone — compare them on source links, scoring transparency, coverage and price. PainQuarry is built as a **source-linked Reddit pain point finder**: every finding links to the original thread, AI evidence and saturation scores come with rubric notes, previews for 191 pain points are free in the Pain Atlas, and the same public index is available to AI clients through the hosted MCP server. No free tier and no credit system: Search Pack is $15 one-time for 50 searches and Pro is $19.99 every 30 days with a 7-day trial.
+There is no single "best" tool for everyone — compare them on source links, scoring transparency, coverage and price. PainQuarry is built as a **source-linked Reddit pain point finder**: every finding links to the original thread, and AI evidence and saturation scores come with rubric notes. Full research lives inside the signed-in workspace and its MCP server rather than on a free public index. No free tier and no credit system: Search Pack is $15 one-time for 50 searches and Pro is $19.99 every 30 days with a 7-day trial.
 
 ### How is PainQuarry different from manually searching Reddit?
 PainQuarry searches indexed subreddit discussions, scores findings with AI evidence, adds saturation, trend and date-range filters, and links every finding back to the original comment. One search takes seconds instead of hours of scrolling. You can always verify any finding by opening its Reddit source link.
