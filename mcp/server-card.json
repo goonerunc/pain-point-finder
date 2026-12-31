@@ -2,23 +2,29 @@
   "name": "painquarry-pain-atlas",
   "title": "PainQuarry Pain Atlas — Reddit pain points",
   "version": "1.0.0",
-  "description": "Hosted, read-only Model Context Protocol server for PainQuarry, the Reddit pain-point research tool. Search 191 validated Reddit pain points with AI evidence and saturation scores and links to the original Reddit threads.",
+  "description": "Hosted, read-only Model Context Protocol server for PainQuarry, the Reddit pain-point research tool. Search 191 validated Reddit pain points (for signed-in workspaces with an active trial or paid plan) with AI evidence and saturation scores and links to the original Reddit threads.",
   "specStatus": "MCP Server Card (SEP-2127) is an unmerged draft proposal; this card is informational and served at https://painquarry.pages.dev/mcp/server-card",
   "websiteUrl": "https://painquarry.pages.dev",
   "serverUrl": "https://painquarry.pages.dev/mcp",
   "transport": {
     "type": "streamable-http",
     "url": "https://painquarry.pages.dev/mcp",
-    "protocolVersions": ["2025-06-18", "2025-03-26", "2024-11-05"],
+    "protocolVersions": [
+      "2025-06-18",
+      "2025-03-26",
+      "2024-11-05"
+    ],
     "responseContentType": "application/json"
   },
   "auth": {
-    "type": "none",
-    "note": "Public, read-only data. No API key, token or account required. Stateless: no session required."
+    "type": "session",
+    "note": "Requires a signed-in PainQuarry session cookie (active trial or paid plan). Anonymous requests return HTTP 401 with code AUTH_REQUIRED."
   },
   "readOnly": true,
   "capabilities": {
-    "tools": { "listChanged": false }
+    "tools": {
+      "listChanged": false
+    }
   },
   "tools": [
     {
@@ -27,14 +33,34 @@
       "inputSchema": {
         "type": "object",
         "properties": {
-          "query": { "type": "string" },
-          "category": { "type": "string" },
-          "subreddit": { "type": "string" },
-          "min_evidence": { "type": "integer", "minimum": 0, "maximum": 100 },
-          "limit": { "type": "integer", "minimum": 1, "maximum": 25, "default": 10 }
+          "query": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "subreddit": {
+            "type": "string"
+          },
+          "min_evidence": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "default": 10
+          }
         }
       },
-      "annotations": { "readOnlyHint": true, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false }
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
     },
     {
       "name": "get_pain_point",
@@ -42,23 +68,49 @@
       "inputSchema": {
         "type": "object",
         "properties": {
-          "id": { "type": "string", "description": "32-character pain point id" }
+          "id": {
+            "type": "string",
+            "description": "32-character pain point id"
+          }
         },
-        "required": ["id"]
+        "required": [
+          "id"
+        ]
       },
-      "annotations": { "readOnlyHint": true, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false }
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
     },
     {
       "name": "list_categories",
       "description": "List every pain-point category in PainQuarry's Pain Atlas with report count, slug and Atlas URL.",
-      "inputSchema": { "type": "object", "properties": {} },
-      "annotations": { "readOnlyHint": true, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false }
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
     },
     {
       "name": "get_pricing",
       "description": "Return PainQuarry's current plans, USD prices, search allowances, trial rules and unit of usage.",
-      "inputSchema": { "type": "object", "properties": {} },
-      "annotations": { "readOnlyHint": true, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false }
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
     }
   ],
   "limits": {
