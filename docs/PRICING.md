@@ -40,7 +40,7 @@ Founding Lifetime is lifetime access to the founding plan — **not unlimited us
 
 ## In-app resources (sign-in required)
 
-- [Pain Atlas](https://painquarry.pages.dev/atlas) — previews, scores and Reddit source links for all 191 published pain points (no full reports)
+- [Pain Atlas](https://painquarry.pages.dev/atlas) — scores and Reddit source links for all 191 published pain points (requires a signed-in trial or paid workspace)
 - [MCP server](https://painquarry.pages.dev/mcp) — read-only MCP access to the same index for Claude, ChatGPT, Cursor and other MCP clients (signed-in sessions only)
 - [llms.txt](https://painquarry.pages.dev/llms.txt) and [llms-full.txt](https://painquarry.pages.dev/llms-full.txt)
 
