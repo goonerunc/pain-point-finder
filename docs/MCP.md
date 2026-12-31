@@ -1,12 +1,12 @@
 # PainQuarry MCP server
 
-The **PainQuarry MCP server** is a hosted, read-only [Model Context Protocol](https://modelcontextprotocol.io) endpoint that gives AI assistants (Claude, ChatGPT, Cursor, VS Code, Windsurf, …) the public **PainQuarry Pain Atlas**: 191 validated Reddit pain points with previews, AI evidence and saturation scores, and links to the original Reddit threads.
+The **PainQuarry MCP server** is a hosted, read-only [Model Context Protocol](https://modelcontextprotocol.io) endpoint that gives AI assistants (Claude, ChatGPT, Cursor, VS Code, Windsurf, …) access to the **PainQuarry Pain Atlas** for authenticated workspaces: 191 validated Reddit pain points with AI evidence and saturation scores, and links to the original Reddit threads.
 
 - **Endpoint:** `https://painquarry.pages.dev/mcp`
 - **Transport:** Streamable HTTP (`streamable-http`: JSON-RPC 2.0 over `POST`, JSON responses; no SSE stream)
-- **Auth:** none — public, read-only data. No API key, no account, stateless (no session required).
+- **Auth:** required — a signed-in PainQuarry session cookie (active trial or paid plan). Unauthenticated requests receive `401` with `{"error":"Sign in to PainQuarry and start a trial to use the MCP server.","code":"AUTH_REQUIRED"}`. There is no public API key.
 - **CORS:** `Access-Control-Allow-Origin: *` on every response; `OPTIONS` → `204`
-- **Docs page:** `GET https://painquarry.pages.dev/mcp` (static HTML; `405` if `Accept: text/event-stream`)
+- **Docs page:** `GET https://painquarry.pages.dev/mcp` (redirects to `/app` unless signed in)
 - **Server card:** `GET https://painquarry.pages.dev/mcp/server-card` (`application/mcp-server-card+json`)
 - **Discovery manifest (ARD 0.91):** `GET https://painquarry.pages.dev/.well-known/ard.json`
 
