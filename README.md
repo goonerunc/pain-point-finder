@@ -1,6 +1,6 @@
 # PainQuarry — Reddit Pain Point Finder
 
-**PainQuarry is a Reddit pain point finder and research tool that turns public Reddit posts and comments into source-linked pain points for SaaS founders, indie hackers and product teams.** You search one subreddit or many, filter by AI evidence, market saturation and trend, and every finding links back to the original Reddit thread. Use it as a Reddit pain point finder, a SaaS pain point finder, or a customer pain point finder — sign in and start the card-gated 7-day trial to open the Pain Atlas and run searches. Website: **[painquarry.pages.dev](https://painquarry.pages.dev)** · Pain Atlas: **[painquarry.pages.dev/atlas](https://painquarry.pages.dev/atlas)** · MCP server: **`https://painquarry.pages.dev/mcp`**
+**PainQuarry is a Reddit pain point finder and research tool that turns public Reddit posts and comments into source-linked pain points for SaaS founders, indie hackers and product teams.** You search one subreddit or many, filter by AI evidence, market saturation and trend, and every finding links back to the original Reddit thread. Use it as a Reddit pain point finder, a SaaS pain point finder, or a customer pain point finder — sign in and start the card-gated 7-day trial to open the Pain Atlas and run searches. Website: **`https://painquarry.pages.dev`** · Pain Atlas: **`https://painquarry.pages.dev/atlas`** · MCP server: **`https://painquarry.pages.dev/mcp`**
 
 > **Independent product.** PainQuarry is a standalone Reddit pain-point research tool at [painquarry.pages.dev](https://painquarry.pages.dev). It is **not affiliated with or endorsed by Reddit, Inc.** and only reads public Reddit posts and comments. If you are looking for an app that searches Reddit communities for validated SaaS pain points, this is it.
 
@@ -13,10 +13,10 @@
 | | |
 | --- | --- |
 | **What it is** | A Reddit pain-point research tool and market-validation workspace for founders and product teams |
-| **Canonical website** | https://painquarry.pages.dev |
+| **Canonical website** | `https://painquarry.pages.dev` |
 | **Secondary name** | PainQuarry Reddit Research (describes the category) |
-| **Pain Atlas** | [painquarry.pages.dev/atlas](https://painquarry.pages.dev/atlas) — in-app index of 191 high-intensity pain points, 28 category pages, 68 subreddits, 609 linked Reddit source threads; requires a signed-in workspace (trial or paid) |
-| **AI access** | Hosted MCP server at `https://painquarry.pages.dev/mcp` (Streamable HTTP, read-only; requires a signed-in workspace with an active trial or paid plan) + [`/llms.txt`](https://painquarry.pages.dev/llms.txt) |
+| **Pain Atlas** | `https://painquarry.pages.dev/atlas` — in-app index of 191 high-intensity pain points, 28 category pages, 68 subreddits, 609 linked Reddit source threads; requires a signed-in workspace (trial or paid) |
+| **AI access** | Hosted MCP server at `https://painquarry.pages.dev/mcp` (Streamable HTTP, read-only; requires a signed-in workspace with an active trial or paid plan) + `https://painquarry.pages.dev/llms.txt` |
 | **Index snapshot** | ~2,135 Reddit posts and ~28,000 comments analyzed → 191 high-intensity pain points (December 2026) |
 | **Pricing** | Search Pack $15 one-time (50 searches) · Pro $19.99 / 30 days (100 searches, 7-day trial) · Power $59.99 / 30 days (500 searches) · Founding Lifetime $199 one-time (100 searches / 30 days) — no free tier, no credits |
 | **Unit of usage** | 1 Search = 1 query run; AI evidence, saturation, trend and date-range filters are included |
@@ -44,11 +44,11 @@ PainQuarry is a Reddit research tool that turns public Reddit posts and comments
 
 It answers the question *"what should I build?"* with public evidence instead of guesswork: real complaints that people wrote in their own words, clustered into pain points and scored, with the thread attached so anyone can verify a claim.
 
-- **Website:** https://painquarry.pages.dev
-- **Pain Atlas (sign-in required):** https://painquarry.pages.dev/atlas
+- **Website:** `https://painquarry.pages.dev`
+- **Pain Atlas (sign-in required):** `https://painquarry.pages.dev/atlas`
 - **MCP server for Claude, ChatGPT, Cursor, VS Code:** `https://painquarry.pages.dev/mcp`
-- **Machine-readable summary:** https://painquarry.pages.dev/llms.txt and https://painquarry.pages.dev/llms-full.txt
-- **About page:** https://painquarry.pages.dev/about
+- **Machine-readable summary:** `https://painquarry.pages.dev/llms.txt` and `https://painquarry.pages.dev/llms-full.txt`
+- **About page:** `https://painquarry.pages.dev/about`
 
 ### What is a Reddit pain point?
 
@@ -81,7 +81,7 @@ The hosted MCP server (below) exposes the same index to signed-in workspaces.
 PainQuarry runs a hosted, read-only **Model Context Protocol** server over Streamable HTTP (JSON-RPC 2.0). **Requires a signed-in workspace** with an active trial or paid plan (requests without a session are refused with `401 AUTH_REQUIRED`).
 
 - **Endpoint:** `https://painquarry.pages.dev/mcp` (`POST` JSON-RPC, `GET` docs page)
-- **Docs:** https://painquarry.pages.dev/mcp · [docs/MCP.md](docs/MCP.md)
+- **Docs:** `https://painquarry.pages.dev/mcp` · [docs/MCP.md](docs/MCP.md)
 - **Server card:** `https://painquarry.pages.dev/mcp/server-card` · **Discovery manifest:** `https://painquarry.pages.dev/.well-known/ard.json`
 
 | Tool | What it returns |
@@ -119,7 +119,7 @@ Or: `claude mcp add --transport http painquarry https://painquarry.pages.dev/mcp
 - Plan allowances reset every 30 days with no rollover; Search Packs never expire.
 - Annual billing saves 25% on Pro and Power.
 - There is no free plan and no credit system. One trial per card or account.
-- Details: https://painquarry.pages.dev/#pricing · [docs/PRICING.md](docs/PRICING.md)
+- Details: `https://painquarry.pages.dev/#pricing` · [docs/PRICING.md](docs/PRICING.md)
 
 ---
 
@@ -138,13 +138,13 @@ PainQuarry analyzes public Reddit posts and comments from subreddits you search 
 The December 2026 index snapshot contains 191 high-intensity pain points across 28 Atlas categories and 68 subreddits, built on 609 linked Reddit source threads. All 191 are browsable in the Pain Atlas inside a signed-in workspace.
 
 ### How do I use PainQuarry from ChatGPT, Claude or Cursor?
-Sign in at https://painquarry.pages.dev (start a trial), then add the hosted MCP server at https://painquarry.pages.dev/mcp to your MCP client (Streamable HTTP) in the same browser session. Unauthenticated requests receive `401 AUTH_REQUIRED`. Four read-only tools are exposed: `search_pain_points`, `get_pain_point`, `list_categories` and `get_pricing`.
+Sign in at `https://painquarry.pages.dev` (start a trial), then add the hosted MCP server at `https://painquarry.pages.dev/mcp` to your MCP client (Streamable HTTP) in the same browser session. Unauthenticated requests receive `401 AUTH_REQUIRED`. Four read-only tools are exposed: `search_pain_points`, `get_pain_point`, `list_categories` and `get_pricing`.
 
 ### What does one search return?
 Each query run returns up to 10 source-linked findings (up to 20 on Power), ranked by evidence. Every finding links back to the original Reddit comments, with AI evidence, saturation, trend and date-range filters included.
 
 ### Does PainQuarry have an API or MCP server?
-Yes — a hosted MCP server. Yes — a hosted Model Context Protocol endpoint at https://painquarry.pages.dev/mcp (Streamable HTTP) for Claude, ChatGPT, Cursor and other MCP clients, with four read-only tools: `search_pain_points`, `get_pain_point`, `list_categories` and `get_pricing`. Access requires a signed-in workspace (session cookie); anonymous calls return `401 AUTH_REQUIRED` so paid research data is never served publicly.
+Yes — a hosted MCP server. Yes — a hosted Model Context Protocol endpoint at `https://painquarry.pages.dev/mcp` (Streamable HTTP) for Claude, ChatGPT, Cursor and other MCP clients, with four read-only tools: `search_pain_points`, `get_pain_point`, `list_categories` and `get_pricing`. Access requires a signed-in workspace (session cookie); anonymous calls return `401 AUTH_REQUIRED` so paid research data is never served publicly.
 
 ### What is the best Reddit pain point finder?
 There is no single "best" tool for everyone — compare them on source links, scoring transparency, coverage and price. PainQuarry is built as a **source-linked Reddit pain point finder**: every finding links to the original thread, and AI evidence and saturation scores come with rubric notes. Full research lives inside the signed-in workspace and its MCP server rather than on a free public index. No free tier and no credit system: Search Pack is $15 one-time for 50 searches and Pro is $19.99 every 30 days with a 7-day trial.
@@ -164,7 +164,7 @@ PainQuarry searches indexed subreddit discussions, scores findings with AI evide
 | [`server.json`](server.json) | MCP registry manifest (Streamable HTTP remote at `https://painquarry.pages.dev/mcp`). |
 | [`mcp/server-card.json`](mcp/server-card.json) | MCP server card served at `https://painquarry.pages.dev/mcp/server-card`. |
 | [`scripts/smoke.mjs`](scripts/smoke.mjs) | Zero-dependency Node script that verifies the live MCP server and Atlas pages. |
-| [Reddit Pain Point Finder](https://painquarry.pages.dev/reddit-pain-point-finder) · [Pain Point Finder](https://painquarry.pages.dev/pain-point-finder) · [SaaS Pain Points](https://painquarry.pages.dev/saas-pain-points) | Keyword landing pages on the website |
+| `https://painquarry.pages.dev/reddit-pain-point-finder` · `https://painquarry.pages.dev/pain-point-finder` · `https://painquarry.pages.dev/saas-pain-points` | Keyword landing pages on the website |
 | [`.github/workflows/smoke.yml`](.github/workflows/smoke.yml) | Runs the smoke check on every push and weekly. |
 | [`assets/og.png`](assets/og.png) | 1200×630 preview card used by the site. |
 
@@ -193,12 +193,12 @@ The smoke script checks: `initialize` → `tools/list` exposes 4 tools → `sear
 
 ## Canonical links
 
-- Website — https://painquarry.pages.dev
-- About — https://painquarry.pages.dev/about
-- Pain Atlas — https://painquarry.pages.dev/atlas
-- MCP server docs — https://painquarry.pages.dev/mcp
-- Pricing — https://painquarry.pages.dev/#pricing
-- llms.txt — https://painquarry.pages.dev/llms.txt
-- llms-full.txt — https://painquarry.pages.dev/llms-full.txt
-- Sitemap — https://painquarry.pages.dev/sitemap.xml
+- Website — `https://painquarry.pages.dev`
+- About — `https://painquarry.pages.dev/about`
+- Pain Atlas — `https://painquarry.pages.dev/atlas`
+- MCP server docs — `https://painquarry.pages.dev/mcp`
+- Pricing — `https://painquarry.pages.dev/#pricing`
+- llms.txt — `https://painquarry.pages.dev/llms.txt`
+- llms-full.txt — `https://painquarry.pages.dev/llms-full.txt`
+- Sitemap — `https://painquarry.pages.dev/sitemap.xml`
 - GitHub — `goonerunc/pain-point-finder` (see [`CITATION.cff`](CITATION.cff))

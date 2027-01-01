@@ -1,6 +1,6 @@
 # PainQuarry — frequently asked questions
 
-Canonical source: https://painquarry.pages.dev/#faq · Last verified: 2026-12-26
+Canonical source: `https://painquarry.pages.dev/#faq` · Last verified: 2026-12-26
 
 ### What is PainQuarry?
 
@@ -8,7 +8,7 @@ PainQuarry is a Reddit research tool that turns public Reddit posts and comments
 
 ### Why is there no free plan?
 
-PainQuarry has no free tier, so there is no credit balance to ration or roll over. Pro starts with a card-gated 7-day free trial capped at 25 trial searches. When the trial converts, those trial searches count against your first 100-search allowance and the rest unlocks. One trial per card or account. The [Pain Atlas](https://painquarry.pages.dev/atlas) requires signing in and an active trial or paid plan.
+PainQuarry has no free tier, so there is no credit balance to ration or roll over. Pro starts with a card-gated 7-day free trial capped at 25 trial searches. When the trial converts, those trial searches count against your first 100-search allowance and the rest unlocks. One trial per card or account. The `https://painquarry.pages.dev/atlas` requires signing in and an active trial or paid plan.
 
 ### Do AI evidence or trend filters cost extra?
 
@@ -36,7 +36,7 @@ The Annually toggle saves 25% on Pro ($179.91 per year) and Power ($539.91 per y
 
 ### Does PainQuarry have an API or MCP server?
 
-Yes — a hosted MCP server. Yes — a read-only Model Context Protocol endpoint at https://painquarry.pages.dev/mcp (Streamable HTTP) for Claude, ChatGPT, Cursor and other MCP clients, with four tools: `search_pain_points`, `get_pain_point`, `list_categories` and `get_pricing`. Access requires a signed-in workspace (session cookie) with an active trial or paid plan; anonymous calls return `401 AUTH_REQUIRED`. The Pain Atlas at https://painquarry.pages.dev/atlas also requires sign-in.
+Yes — a hosted MCP server. Yes — a read-only Model Context Protocol endpoint at `https://painquarry.pages.dev/mcp` (Streamable HTTP) for Claude, ChatGPT, Cursor and other MCP clients, with four tools: `search_pain_points`, `get_pain_point`, `list_categories` and `get_pricing`. Access requires a signed-in workspace (session cookie) with an active trial or paid plan; anonymous calls return `401 AUTH_REQUIRED`. The Pain Atlas at `https://painquarry.pages.dev/atlas` also requires sign-in.
 
 ### What sources does PainQuarry use?
 
@@ -48,7 +48,7 @@ No. PainQuarry only reads public Reddit posts and comments and never posts, vote
 
 ### Do the scores guarantee demand?
 
-No. Findings and scores are research aids linked to the original threads; every finding links to its source so you can read the thread and validate yourself. The [Pain Atlas](https://painquarry.pages.dev/atlas) explains how AI evidence (0–100) and market saturation (0–100, lower = less crowded) are derived.
+No. Findings and scores are research aids linked to the original threads; every finding links to its source so you can read the thread and validate yourself. The `https://painquarry.pages.dev/atlas` explains how AI evidence (0–100) and market saturation (0–100, lower = less crowded) are derived.
 
 ### How do I find pain points on Reddit with PainQuarry?
 

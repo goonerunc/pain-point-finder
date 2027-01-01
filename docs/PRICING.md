@@ -1,6 +1,6 @@
 # PainQuarry pricing and billing rules
 
-Canonical source: https://painquarry.pages.dev/#pricing · Live machine-readable copy: https://painquarry.pages.dev/llms.txt · Last verified: 2026-12-26 (USD)
+Canonical source: `https://painquarry.pages.dev/#pricing` · Live machine-readable copy: `https://painquarry.pages.dev/llms.txt` · Last verified: 2026-12-26 (USD)
 
 ## Plans
 
@@ -40,8 +40,8 @@ Founding Lifetime is lifetime access to the founding plan — **not unlimited us
 
 ## In-app resources (sign-in required)
 
-- [Pain Atlas](https://painquarry.pages.dev/atlas) — scores and Reddit source links for all 191 published pain points (requires a signed-in trial or paid workspace)
-- [MCP server](https://painquarry.pages.dev/mcp) — read-only MCP access to the same index for Claude, ChatGPT, Cursor and other MCP clients (signed-in sessions only)
-- [llms.txt](https://painquarry.pages.dev/llms.txt) and [llms-full.txt](https://painquarry.pages.dev/llms-full.txt)
+- `https://painquarry.pages.dev/atlas` — scores and Reddit source links for all 191 published pain points (requires a signed-in trial or paid workspace)
+- `https://painquarry.pages.dev/mcp` — read-only MCP access to the same index for Claude, ChatGPT, Cursor and other MCP clients (signed-in sessions only)
+- `https://painquarry.pages.dev/llms.txt` and `https://painquarry.pages.dev/llms-full.txt`
 
 The full recurring problem and build angle of a report open in the workspace only — there is no free tier. PainQuarry does not guarantee demand; scores are research aids linked to the original threads.

@@ -1,6 +1,6 @@
 # PainQuarry MCP server
 
-The **PainQuarry MCP server** is a hosted, read-only [Model Context Protocol](https://modelcontextprotocol.io) endpoint that gives AI assistants (Claude, ChatGPT, Cursor, VS Code, Windsurf, …) access to the **PainQuarry Pain Atlas** for authenticated workspaces: 191 validated Reddit pain points with AI evidence and saturation scores, and links to the original Reddit threads.
+The **PainQuarry MCP server** is a hosted, read-only `https://modelcontextprotocol.io` endpoint that gives AI assistants (Claude, ChatGPT, Cursor, VS Code, Windsurf, …) access to the **PainQuarry Pain Atlas** for authenticated workspaces: 191 validated Reddit pain points with AI evidence and saturation scores, and links to the original Reddit threads.
 
 - **Endpoint:** `https://painquarry.pages.dev/mcp`
 - **Transport:** Streamable HTTP (`streamable-http`: JSON-RPC 2.0 over `POST`, JSON responses; no SSE stream)
@@ -137,4 +137,4 @@ curl -s https://painquarry.pages.dev/mcp \
 
 ## What the MCP server does not return
 
-The full recurring problem, the build angle (hypothesis, differentiation, risks, next step) and workspace exports stay in the [PainQuarry workspace](https://painquarry.pages.dev/app). MCP records are the same public data as the Pain Atlas. Limits: 25 results per search, 64 KB request body.
+The full recurring problem, the build angle (hypothesis, differentiation, risks, next step) and workspace exports stay in the `https://painquarry.pages.dev/app`. MCP records are the same public data as the Pain Atlas. Limits: 25 results per search, 64 KB request body.
